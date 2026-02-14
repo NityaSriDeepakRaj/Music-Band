@@ -20,12 +20,15 @@
     <div class="bg-container">
         <div class="bg-layer active" id="bg-hero" style="background-image: url('guitar_hero.webp');"></div>
         <div class="bg-layer" id="bg-studio" style="background-image: url('synth_transition.webp');"></div>
-        <div class="bg-layer" id="bg-tour" style="background-image: url('drums_finale.webp');"></div>
         <div class="overlay"></div>
     </div>
 
     <!-- Sticky Horizontal Navigation -->
     <nav id="sticky-nav">
+        <div class="nav-brand">
+            <div class="logo-placeholder"></div>
+            <span>THE NEON COLLECTIVE</span>
+        </div>
         <ul>
             <li><a href="#about-content">About</a></li>
             <li><a href="#music">Tracks</a></li>
@@ -182,7 +185,7 @@
         </section>
 
         <!-- Section: TOUR (Live Tour) -->
-        <section id="tour" class="scroll-section" data-bg="bg-tour">
+        <section id="tour" class="scroll-section">
             <div class="content-container">
                 <h2 class="section-heading text-center">LIVE TOUR</h2>
 
@@ -234,17 +237,18 @@
         </section>
     </main>
 
-    <footer class="glass-footer">
+    <footer class="solid-footer">
+        <div class="watermark">THE NEON COLLECTIVE</div>
         <div class="footer-grid">
-            <!-- Col 1: Brand -->
+            <!-- Col 1: Identity -->
             <div class="footer-col brand-col">
                 <h3 class="footer-logo">TNC</h3>
-                <p>Redefining the analog soul for a digital future.</p>
+                <p class="tagline-footer">Redefining the analog soul for a digital future.</p>
             </div>
 
-            <!-- Col 2: Links -->
+            <!-- Col 2: Navigation -->
             <div class="footer-col links-col">
-                <h4>Explore</h4>
+                <h4>EXPLORE</h4>
                 <ul>
                     <li><a href="#about-content">About</a></li>
                     <li><a href="#music">Tracks</a></li>
@@ -253,43 +257,49 @@
                 </ul>
             </div>
 
-            <!-- Col 3: Newsletter -->
+            <!-- Col 3: Lead Gen -->
             <div class="footer-col newsletter-col">
-                <h4>Stay Updated</h4>
-                <p>Join the synth-wave revolution.</p>
+                <h4>STAY UPDATED</h4>
                 <form class="email-signup">
                     <input type="email" placeholder="Email Address" required>
-                    <button type="submit">Subscribe</button>
+                    <button type="submit">SUBSCRIBE</button>
                 </form>
             </div>
 
-            <!-- Col 4: Socials -->
+            <!-- Col 4: Resolution -->
             <div class="footer-col socials-col">
-                <h4>Follow Us</h4>
-                <p>Connect on our channels.</p>
+                <h4>FOLLOW US</h4>
                 <div class="social-links">
                     <a href="#" class="social-icon" aria-label="Instagram">
                         <svg viewBox="0 0 24 24">
+                            <!-- Instagram filled exact shape -->
                             <path
                                 d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            <!-- Inner circle for fill -->
+                            <circle cx="12" cy="12" r="3.2" />
+                            <!-- Top right dot -->
+                            <circle cx="17.25" cy="6.75" r="1.1" />
                         </svg>
                     </a>
                     <a href="#" class="social-icon" aria-label="Facebook">
                         <svg viewBox="0 0 24 24">
+                            <!-- Facebook filled circle -->
                             <path
-                                d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
-                        </svg>
-                    </a>
-                    <a href="#" class="social-icon" aria-label="Spotify">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3.352 16.656c-.256.406-.777.534-1.197.26-.419-.244-.551-.767-.306-1.187 1.102-1.722 2.94-2.22 4.908-2.22.955 0 1.957.126 2.877.375.457.123 1.026-.145 1.149-.603.123-.457-.145-1.025-.603-1.148-1.066-.288-2.227-.434-3.423-.434-2.31 0-4.463.593-5.385 1.944-.241.353-.297.818.064 1.173.284.279.79.227 1.047-.076.671-.786 2.454-1.252 4.274-1.252 1.355 0 2.659.256 3.865.76.43.18.636.671.456 1.101-.18.43-.671.636-1.101.456-1.054-.44-2.204-.666-3.22-.666-1.777 0-3.344.577-3.344 1.666 0 .42-.149.77-.421 1.052zm4.767-1.396c-.326.516-.967.65-1.48.334-.512-.317-.655-.956-.341-1.465 1.25-2.032 3.639-2.617 6.014-2.617 1.166 0 2.373.149 3.518.434.561.14 1.272-.206 1.411-.768.14-.561-.205-1.272-.767-1.411-1.332-.332-2.736-.499-4.162-.499-2.836 0-5.688.761-7.14 3.033-.311.488-.344 1.056-.009 1.48.318.404.975.344 1.309-.071.866-1.076 3.128-1.588 5.485-1.588 1.83 0 3.497.351 4.793 1.01.52.264.73.9.466 1.418-.264.519-.9.729-1.418.465-1.082-.55-2.551-.843-4.141-.843-2.125 0-4.049.52-4.049 1.588 0 .474-.187.892-.49 1.101zm-5.748-6.155c-.407.669-1.246.858-1.916.452-.669-.408-.859-1.248-.452-1.917 1.559-2.571 4.787-3.307 7.781-3.307 1.488 0 3.029.186 4.502.545.727.177 1.656-.279 1.834-1.006.177-.727-.279-1.655-1.006-1.833-1.724-.421-3.529-.636-5.33-.636-3.666 0-7.398.92-9.413 3.967z" />
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                         </svg>
                     </a>
                     <a href="#" class="social-icon" aria-label="YouTube">
                         <svg viewBox="0 0 24 24">
+                            <!-- YouTube exact filled -->
                             <path
-                                d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Spotify">
+                        <svg viewBox="0 0 24 24">
+                            <!-- Spotify exact filled -->
+                            <path
+                                d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.48.66.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 14.82 1.08.54.3.72.96.42 1.56-.3.48-.96.66-1.56.36z" />
                         </svg>
                     </a>
                 </div>
@@ -297,9 +307,13 @@
         </div>
 
         <div class="footer-bottom">
-            <p class="copyright">&copy; 2026 The Neon Collective. All Rights Reserved.</p>
+            <p class="copyright">&copy; 2026 THE NEON COLLECTIVE. ALL RIGHTS RESERVED.</p>
         </div>
     </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        ↑
+    </button>
 
     <button id="backToTop" class="back-to-top" aria-label="Back to Top">
         ↑

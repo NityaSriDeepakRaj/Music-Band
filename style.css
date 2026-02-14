@@ -26,8 +26,11 @@ body {
     font-family: var(--font-body);
     line-height: 1.6;
     height: 100vh;
+    height: 100vh;
+    height: 100vh;
     overflow-y: scroll;
     scroll-snap-type: y mandatory;
+    /* Restore snapping as requested */
 }
 
 html {
@@ -77,10 +80,49 @@ html {
 /* Sticky Navbar (Top Right, Clean) */
 #sticky-nav {
     position: fixed;
-    top: 2rem;
-    right: 3rem;
+    top: 0;
+    left: 0;
+    width: 100%;
     z-index: 100;
-    transition: opacity 0.5s ease;
+    transition: background 0.3s ease, padding 0.3s ease;
+    background: rgba(0, 0, 0, 0.4);
+    /* Transparent as requested */
+    backdrop-filter: blur(20px);
+    /* Blur to help with overlap readability */
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    pointer-events: none;
+}
+
+/* Enable pointer events for children */
+#sticky-nav * {
+    pointer-events: auto;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-heading);
+    color: var(--color-cyan);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.logo-placeholder {
+    width: 40px;
+    height: 40px;
+    background: var(--color-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--color-cyan);
 }
 
 #sticky-nav ul {
@@ -88,6 +130,8 @@ html {
     justify-content: flex-end;
     list-style: none;
     gap: 2rem;
+    margin: 0;
+    padding: 0;
 }
 
 #sticky-nav a {
@@ -114,16 +158,22 @@ main {
 }
 
 .scroll-section {
-    height: 100vh;
+    height: auto;
+    /* Allow natural height */
+    min-height: 100vh;
+    /* Ensure full screen minimum */
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 6rem 2rem 2rem;
+    /* Increased top padding so content is visible BELOW header line */
     position: relative;
     scroll-snap-align: start;
+    /* Snap each section to top */
     scroll-snap-stop: always;
+    /* Force stop at each section */
     overflow: hidden;
     opacity: 0;
     transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
@@ -457,6 +507,34 @@ h4 {
 }
 
 /* Section: TOUR */
+#tour {
+    position: relative;
+    background-image: url('drums_finale.webp');
+    background-size: cover;
+    background-position: center;
+    z-index: 5;
+    /* Ensure it sits above the fixed background */
+    /* Add an overlay to ensure text readability if needed */
+    display: flex;
+    /* Ensure it retains flex properties from scroll-section */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Optional overlay for the tour section specifically */
+#tour::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: -1;
+}
+
 .tour-table-container.glass-card {
     background: transparent;
     border: none;
@@ -517,33 +595,74 @@ h4 {
     box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
 }
 
-/* Footer (Normal Scroll, Compact) */
-.glass-footer {
+/* Solid Footer (Purplish Theme) */
+.solid-footer {
     position: relative;
-    padding: 4rem 2rem 2rem;
-    background: #000;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(to bottom, #1a051a, #2d0a2d);
+    /* Dark Purplish background */
+    color: #fff;
+    padding: 6rem 2rem 2rem;
+    overflow: hidden;
     z-index: 10;
-    /* KEY FIX: Set footer to align start so scroll can stop here */
+    border-top: none;
     scroll-snap-align: start;
+}
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 50vh;
-    /* Ensure it's tall enough to catch attention but not forced 100vh */
-    height: auto;
+.watermark {
+    position: absolute;
+    bottom: 0;
+    /* Align to bottom */
+    left: 50%;
+    transform: translateX(-50%);
+    /* Center horizontally only */
+    top: auto;
+    /* Remove vertical centering */
+    font-family: var(--font-body);
+    /* Use Outfit for better thin weights */
+    font-size: 10vw;
+    /* Keep size */
+    font-weight: 100;
+    /* Thin font as requested */
+    color: #fff;
+    opacity: 0.12;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    width: 100%;
+    text-align: center;
+    line-height: 1;
 }
 
 .footer-grid {
+    position: relative;
+    z-index: 1;
+    /* Above watermark */
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1.5fr 1fr 1.5fr 1fr;
     gap: 3rem;
     max-width: 1400px;
     margin: 0 auto;
     width: 100%;
     align-items: start;
-    margin-bottom: 2rem;
+    margin-bottom: 4rem;
+}
+
+.footer-logo {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.tagline-footer {
+    font-family: var(--font-body);
+    font-variant: small-caps;
+    color: #888;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    line-height: 1.5;
 }
 
 .footer-col h3 {
@@ -555,9 +674,10 @@ h4 {
 .footer-col h4 {
     color: var(--color-cyan);
     margin-bottom: 1.5rem;
-    font-size: 1rem;
+    font-size: 1.1rem;
     text-transform: uppercase;
     letter-spacing: 2px;
+    font-weight: 700;
 }
 
 .footer-col p {
@@ -570,18 +690,19 @@ h4 {
 }
 
 .links-col li {
-    margin-bottom: 0.8rem;
+    margin-bottom: 1rem;
 }
 
 .links-col a {
-    color: #ccc;
+    color: #aaa;
     text-decoration: none;
     transition: color 0.3s;
     font-size: 1rem;
+    font-family: var(--font-body);
 }
 
 .links-col a:hover {
-    color: var(--color-magenta);
+    color: var(--color-cyan);
 }
 
 /* Email Signup styling */
@@ -592,51 +713,65 @@ h4 {
 .email-signup {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.8rem;
+    width: 100%;
 }
 
 .email-signup input {
-    padding: 0.8rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #444;
+    background: transparent;
+    border: 1px solid #333;
+    padding: 1rem;
     color: #fff;
+    font-family: monospace;
+    width: 100%;
     outline: none;
-    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+.email-signup input:focus {
+    border-color: var(--color-cyan);
 }
 
 .email-signup button {
     background: var(--color-cyan);
-    border: none;
     color: #000;
-    font-weight: bold;
-    padding: 0.8rem;
+    border: none;
+    padding: 1rem;
+    font-weight: 700;
     cursor: pointer;
     text-transform: uppercase;
-    border-radius: 4px;
-    transition: background 0.3s;
+    letter-spacing: 1px;
+    width: 100%;
+    transition: all 0.3s;
+    font-family: var(--font-heading);
 }
 
 .email-signup button:hover {
-    background: var(--color-magenta);
+    background: #fff;
+    box-shadow: 0 0 15px var(--color-cyan);
 }
 
 /* Socials Column */
 .socials-col {
+    position: relative;
+    height: 100%;
     display: flex;
     flex-direction: column;
 }
 
 .social-links {
     display: flex;
-    gap: 1rem;
+    gap: 1.5rem;
     margin-top: 0.5rem;
 }
 
 .social-icon svg {
+    fill: #fff;
+    /* Filled icons */
+    stroke: none;
     width: 24px;
     height: 24px;
-    fill: var(--color-white);
-    transition: all var(--transition-fast);
+    transition: all 0.3s;
 }
 
 .social-icon:hover svg {
@@ -647,16 +782,19 @@ h4 {
 /* Copyright Bottom Center */
 .footer-bottom {
     border-top: 1px solid #222;
-    padding-top: 1rem;
+    /* Thin 1px horizontal line */
+    padding-top: 2rem;
     text-align: center;
-    margin-top: auto;
+    position: relative;
+    z-index: 1;
 }
 
 .copyright {
-    display: block;
-    margin: 0 auto;
     color: #555;
     font-size: 0.8rem;
+    font-family: monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 /* Back to Top Button */
@@ -744,15 +882,22 @@ h4 {
     }
 
     #sticky-nav {
-        right: 50%;
-        transform: translateX(50%);
-        width: 100%;
-        text-align: center;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        background: rgba(0, 0, 0, 0.95);
+        /* Ensure readability */
+    }
+
+    .nav-brand {
+        margin-bottom: 0.5rem;
     }
 
     #sticky-nav ul {
         justify-content: center;
-        padding: 0;
+        width: 100%;
+        gap: 1rem;
+        flex-wrap: wrap;
     }
 
     /* Allow scrolling on mobile if strict 100vh fails */
